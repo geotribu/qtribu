@@ -29,6 +29,7 @@ from qtribu.toolbelt import PlgLogger, PlgOptionsManager
 from qtribu.toolbelt.commons import open_url_in_browser
 from qtribu.toolbelt.preferences import PlgSettingsStructure
 
+
 # ############################################################################
 # ########## Classes ###############
 # ##################################

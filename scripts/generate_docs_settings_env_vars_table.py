@@ -7,12 +7,14 @@ import sys
 from dataclasses import asdict
 from pathlib import Path
 
+
 # move into project package
 sys.path.insert(0, f"{Path(__file__).parent.parent.resolve()}")
 
 
 # plugin
 from qtribu.toolbelt.preferences import PREFIX_ENV_VARIABLE, PlgSettingsStructure
+
 
 # -- variables --
 output_md_file: Path = Path(__file__).parent.parent.joinpath(

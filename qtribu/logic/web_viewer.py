@@ -19,6 +19,7 @@ from qgis.PyQt.QtCore import QCoreApplication, Qt
 from qgis.PyQt.QtGui import QDesktopServices
 from qgis.PyQt.QtWidgets import QVBoxLayout, QWidget
 
+
 try:
     QCoreApplication.setAttribute(Qt.ApplicationAttribute.AA_ShareOpenGLContexts)
     from qgis.PyQt.QtWebEngineWidgets import QWebEngineView as QWebView
@@ -27,6 +28,7 @@ except Exception:
 
 # project
 from qtribu.toolbelt import NetworkRequestsManager, PlgLogger, PlgOptionsManager
+
 
 # ############################################################################
 # ########## Globals ###############

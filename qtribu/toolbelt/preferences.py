@@ -16,6 +16,7 @@ from qtribu.__about__ import __title__, __version__
 from qtribu.toolbelt.application_folder import get_app_dir
 from qtribu.toolbelt.env_var_parser import EnvVarParser
 
+
 # -- Globals --
 PREFIX_ENV_VARIABLE = "QGIS_PLG_QTRIBU_"
 

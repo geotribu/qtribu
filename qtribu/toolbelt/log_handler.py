@@ -15,6 +15,7 @@ from qgis.utils import iface
 import qtribu.toolbelt.preferences as plg_prefs_hdlr
 from qtribu.__about__ import __title__
 
+
 # ############################################################################
 # ########## Classes ###############
 # ##################################

@@ -25,6 +25,7 @@ from qtribu.__about__ import __title__, __version__
 from qtribu.toolbelt.log_handler import PlgLogger
 from qtribu.toolbelt.preferences import PlgOptionsManager
 
+
 # ############################################################################
 # ########## Globals ###############
 # ##################################

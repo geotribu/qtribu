@@ -21,6 +21,7 @@ from qtribu.logic.news_feed.mdl_rss_item import RssItem
 from qtribu.toolbelt import PlgLogger, PlgOptionsManager
 from qtribu.toolbelt.commons import open_url_in_browser, open_url_in_webviewer
 
+
 # -- GLOBALS --
 MARKER_VALUE = "---"
 

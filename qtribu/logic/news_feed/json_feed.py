@@ -20,6 +20,7 @@ from qtribu.__about__ import __title__, __version__
 from qtribu.logic.news_feed.mdl_rss_item import RssItem
 from qtribu.toolbelt import NetworkRequestsManager, PlgLogger, PlgOptionsManager
 
+
 # -- GLOBALS --
 HEADERS: dict = {
     b"Accept": b"application/json",

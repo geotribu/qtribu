@@ -26,6 +26,7 @@ from qtribu.__about__ import DIR_PLUGIN_ROOT
 from qtribu.toolbelt import PlgLogger
 from qtribu.toolbelt.preferences import PlgOptionsManager
 
+
 # ############################################################################
 # ########## Globals ###############
 # ##################################

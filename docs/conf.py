@@ -15,11 +15,13 @@ from typing import Union
 # 3rd party
 import keepachangelog
 
+
 # move into project package
 sys.path.insert(0, f"{Path(__file__).parent.parent.resolve()}")
 
 # Package
 from qtribu import __about__
+
 
 # -- Build environment -----------------------------------------------------
 logger: logging.Logger = logging.getLogger(__name__)

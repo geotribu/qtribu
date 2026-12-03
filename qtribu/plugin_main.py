@@ -26,6 +26,7 @@ from qtribu.logic.splash_changer import SplashChanger
 from qtribu.toolbelt import PlgLogger, PlgOptionsManager
 from qtribu.toolbelt.commons import open_url_in_browser, open_url_in_webviewer
 
+
 # ############################################################################
 # ########## Classes ###############
 # ##################################
