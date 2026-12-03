@@ -32,13 +32,15 @@
     // Extensions
     "autoDocstring.docstringFormat": "sphinx",
     "autoDocstring.guessTypes": true,
+    // flake8-qgis
     "flake8.args": [
-        "--config=setup.cfg",
-        "--verbose"
+        "--select=QGS1,QGS2,QGS3,QGS4",
+        // "--ignore=QGS201,QGS202",
+        "--per-file-ignores=qtribu/plugin_main.py:QGS105"
     ],
     "dash.fileNameToDocsetMap": {
         "qtribu/**/*.py": [
-            "pyqgis_3"
+            "pyqgis_4"
         ]
     },
     "yaml.schemas": {
