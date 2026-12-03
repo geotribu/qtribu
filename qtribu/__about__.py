@@ -70,7 +70,7 @@ __icon_path__: Path = DIR_PLUGIN_ROOT.resolve() / __plugin_md__.get("general").g
 __keywords__: list = [
     t.strip() for t in __plugin_md__.get("general").get("repository").split("tags")
 ]
-__license__: str = "MIT"
+__license__: str = "GPL-2.0-or-later"
 __plugin_dependencies__: list[Optional[str]] = [
     dep.strip()
     for dep in __plugin_md__.get("general").get("plugin_dependencies", "").split(",")
