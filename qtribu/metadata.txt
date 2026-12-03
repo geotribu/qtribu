@@ -27,11 +27,3 @@ version=1.5.0-DEV
 changelog=
 
 plugin_dependencies=QChat
-
-[tool:qgis-plugin-ci]
-create_date = 2021-03-02
-github_organization_slug = Geotribu
-project_slug = qtribu
-repository_url_raw = https://raw.githubusercontent.com/geotribu/qtribu/
-repository_plugin_id = 2733
-timezone = Europe/Paris
