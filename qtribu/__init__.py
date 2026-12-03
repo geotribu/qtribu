@@ -12,7 +12,14 @@
 # --------------------------------------------------------------------
 
 
-def classFactory(iface):
+from typing import TYPE_CHECKING
+
+
+if TYPE_CHECKING:
+    from qgis.gui import QgsInterface
+
+
+def classFactory(iface: "QgsInterface"):
     """Load the plugin class.
 
     :param iface: A QGIS interface instance.

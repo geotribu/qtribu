@@ -16,6 +16,10 @@ import qtribu.toolbelt.preferences as plg_prefs_hdlr
 from qtribu.__about__ import __title__
 
 
+# -- Globals --
+logger = logging.getLogger(__name__)
+
+
 # ############################################################################
 # ########## Classes ###############
 # ##################################
@@ -118,7 +122,7 @@ class PlgLogger(logging.Handler):
                         type(message), err
                     )
                 )
-                logging.error(err_msg)
+                logger.error(err_msg)
                 message = err_msg
 
         # send it to QGIS messages panel

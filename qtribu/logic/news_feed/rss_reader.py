@@ -10,8 +10,7 @@
 # Standard library
 import xml.etree.ElementTree as ET  # nosec B405
 from email.utils import parsedate
-from pathlib import Path
-from typing import Callable, Optional
+from typing import TYPE_CHECKING, Callable, Optional
 
 # QGIS
 from qgis.core import Qgis, QgsSettings
@@ -25,7 +24,12 @@ from qtribu.logic.news_feed.mdl_rss_item import RssItem
 from qtribu.toolbelt import PlgLogger, PlgOptionsManager
 from qtribu.toolbelt.file_stats import is_file_older_than
 from qtribu.toolbelt.network_manager import NetworkRequestsManager
-from qtribu.toolbelt.preferences import PlgSettingsStructure
+
+
+if TYPE_CHECKING:
+    from pathlib import Path
+
+    from qtribu.toolbelt.preferences import PlgSettingsStructure
 
 
 # ############################################################################
@@ -153,7 +157,7 @@ class RssMiniReader:
         feed_items: list[RssItem] = []
         # ElementTree does not resolve external entities and, with expat >= 2.4.1
         # (bundled with Python >= 3.11), resists entity expansion attacks: acceptable for RSS.
-        tree: ET.ElementTree[ET.Element[str]] = ET.parse(  # nosec B314
+        tree: ET.ElementTree[ET.Element[str]] = ET.parse(  # nosec B314  # noqa: S314
             self.local_feed_filepath
         )
         items: list[ET.Element[str]] = tree.findall("channel/item")

@@ -161,7 +161,7 @@ class PlgOptionsFactory(QgsOptionsWidgetFactory):
     def icon(self) -> QIcon:
         return QIcon(str(__icon_path__))
 
-    def createWidget(self, parent) -> ConfigOptionsPage:
+    def createWidget(self, parent: QWidget) -> ConfigOptionsPage:
         return ConfigOptionsPage(parent)
 
     def title(self) -> str:

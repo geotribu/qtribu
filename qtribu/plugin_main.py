@@ -4,8 +4,7 @@
 
 # standard
 from functools import partial
-from pathlib import Path
-from typing import Optional
+from typing import TYPE_CHECKING, Optional
 
 # PyQGIS
 from qgis.core import Qgis, QgsApplication, QgsSettings
@@ -25,6 +24,10 @@ from qtribu.logic.news_feed.rss_reader import RssMiniReader
 from qtribu.logic.splash_changer import SplashChanger
 from qtribu.toolbelt import PlgLogger, PlgOptionsManager
 from qtribu.toolbelt.commons import open_url_in_browser, open_url_in_webviewer
+
+
+if TYPE_CHECKING:
+    from pathlib import Path
 
 
 # ############################################################################

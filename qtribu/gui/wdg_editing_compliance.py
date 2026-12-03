@@ -1,7 +1,7 @@
 # standard
 from functools import partial
 from pathlib import Path
-from typing import Optional
+from typing import TYPE_CHECKING, Optional
 
 # PyQGIS
 from qgis.core import QgsApplication
@@ -12,7 +12,10 @@ from qgis.PyQt.QtWidgets import QWidget
 from qtribu.constants import contribution_guides_base_url
 from qtribu.toolbelt import PlgLogger, PlgOptionsManager
 from qtribu.toolbelt.commons import open_url_in_browser
-from qtribu.toolbelt.preferences import PlgSettingsStructure
+
+
+if TYPE_CHECKING:
+    from qtribu.toolbelt.preferences import PlgSettingsStructure
 
 
 class EditingPolicyWidget(QWidget):

@@ -104,7 +104,6 @@ html_logo: str = str(__about__.__icon_path__)
 html_sidebars: dict[str, list[str]] = {
     "**": ["globaltoc.html", "relations.html", "sourcelink.html", "searchbox.html"]
 }
-# html_static_path = ["_static"]
 html_theme: str = "sphinx_rtd_theme"
 html_theme_options: dict[str, Union[bool, int, str]] = {
     "logo_only": False,

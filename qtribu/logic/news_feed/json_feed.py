@@ -10,15 +10,16 @@ JSON Feed wrapper.
 
 import json
 from datetime import datetime
-from typing import Any, List, Optional
-
-# 3rd party
-from qgis.PyQt.QtCore import QByteArray
+from typing import TYPE_CHECKING, Any, List, Optional
 
 # plugin
 from qtribu.__about__ import __title__, __version__
 from qtribu.logic.news_feed.mdl_rss_item import RssItem
 from qtribu.toolbelt import NetworkRequestsManager, PlgLogger, PlgOptionsManager
+
+
+if TYPE_CHECKING:
+    from qgis.PyQt.QtCore import QByteArray
 
 
 # -- GLOBALS --
