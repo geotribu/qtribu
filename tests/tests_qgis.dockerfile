@@ -1,4 +1,4 @@
-FROM qgis/qgis:release-3_28
+FROM qgis/qgis:3.44
 
 ENV PYTHONDONTWRITEBYTECODE=1
 
