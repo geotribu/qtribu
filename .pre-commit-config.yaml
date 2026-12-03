@@ -54,6 +54,16 @@ repos:
           # iface injected by classFactory into the plugin class: allowed there only
           - --per-file-ignores=qtribu/plugin_main.py:QGS105
 
+  # Same tool as the plugins.qgis.org security scan (blocking on any finding)
+  - repo: https://github.com/PyCQA/bandit
+    rev: 1.9.4
+    hooks:
+      - id: bandit
+        files: ^qtribu/.*\.py$
+        args:
+          - --ini=.bandit
+          - --quiet
+
 ci:
   autofix_prs: true
   autoupdate_schedule: quarterly
