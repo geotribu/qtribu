@@ -19,7 +19,7 @@ on:
 
 env:
   PROJECT_FOLDER: "qtribu"
-  PYTHON_VERSION: "3.10"
+  PYTHON_VERSION: "3.12"
 
 jobs:
   tests-unit:
@@ -66,7 +66,7 @@ jobs:
       contents: read
 
     container:
-      image: qgis/qgis:3.40
+      image: qgis/qgis:3.44
       env:
         CI: true
         DISPLAY: ":1"
