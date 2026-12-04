@@ -1,4 +1,4 @@
-exclude: ".venv|tests/dev/|tests/fixtures/"
+exclude: ".venv|__pycache__|tests/dev/|tests/fixtures/"
 fail_fast: false
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
@@ -7,8 +7,10 @@ repos:
       - id: check-added-large-files
         args:
           - --maxkb=500
+      - id: check-builtin-literals
       - id: check-case-conflict
       - id: check-illegal-windows-names
+      - id: check-toml
       - id: check-xml
       - id: check-yaml
       - id: detect-private-key
@@ -19,19 +21,13 @@ repos:
           - --markdown-linebreak-ext=md
 
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: "v0.15.20"
+    rev: "v0.17.6"
     hooks:
       - id: ruff-check
-        args:
-          - --fix
-          - --target-version=py310
         types_or:
           - python
           - pyi
       - id: ruff-format
-        args:
-          - --line-length=88
-          - --target-version=py310
         types_or:
           - python
           - pyi
@@ -44,15 +40,7 @@ repos:
   #       args:
   #         - "--py310-plus"
 
-  - repo: https://github.com/pycqa/isort
-    rev: 9.0.0a3
-    hooks:
-      - id: isort
-        args:
-          - --profile
-          - black
-          - --filter-files
-
+  # QGIS-specific checks (flake8-qgis)
   - repo: https://github.com/pycqa/flake8
     rev: 7.3.0
     hooks:

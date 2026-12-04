@@ -13,6 +13,7 @@ from pathlib import Path
 from sys import platform as opersys
 from typing import Literal
 
+
 # ############################################################################
 # ########## GLOBALS #############
 # ################################

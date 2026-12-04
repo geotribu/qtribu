@@ -10,7 +10,6 @@ Perform network request.
 
 # Standard library
 import logging
-from functools import lru_cache
 from pathlib import Path
 from typing import Optional, Union
 from urllib.parse import urlparse, urlunparse
@@ -24,6 +23,7 @@ from qgis.PyQt.QtNetwork import QNetworkRequest
 from qtribu.__about__ import __title__, __version__
 from qtribu.toolbelt.log_handler import PlgLogger
 from qtribu.toolbelt.preferences import PlgOptionsManager
+
 
 # ############################################################################
 # ########## Globals ###############
@@ -59,7 +59,6 @@ class NetworkRequestsManager:
         """
         return QCoreApplication.translate(self.__class__.__name__, message)
 
-    @lru_cache(maxsize=128)
     def add_utm_to_url(self, url: str) -> str:
         """Returns the URL using the plugin settings.
 
@@ -75,7 +74,6 @@ class NetworkRequestsManager:
         )
         return urlunparse(clean_url)
 
-    @lru_cache(maxsize=128)
     def build_url(self, url: str) -> QUrl:
         """Returns the URL using the plugin settings.
 

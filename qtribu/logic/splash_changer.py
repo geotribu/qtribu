@@ -14,6 +14,7 @@ import logging
 from configparser import ConfigParser
 from os import sep  # required since pathlib strips trailing whitespace
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 # pyqgis
 from qgis.core import Qgis, QgsApplication, QgsSettings
@@ -25,6 +26,11 @@ from qgis.PyQt.QtWidgets import QAction
 from qtribu.__about__ import DIR_PLUGIN_ROOT
 from qtribu.toolbelt import PlgLogger
 from qtribu.toolbelt.preferences import PlgOptionsManager
+
+
+if TYPE_CHECKING:
+    from qtribu.plugin_main import GeotribuPlugin
+
 
 # ############################################################################
 # ########## Globals ###############
@@ -40,7 +46,7 @@ logger = logging.getLogger(__name__)
 class SplashChanger:
     """QGIS splash screen changer."""
 
-    def __init__(self, parent):
+    def __init__(self, parent: "GeotribuPlugin"):
         """Initialization."""
         self.log = PlgLogger().log
         self.parent = parent

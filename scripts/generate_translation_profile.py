@@ -30,6 +30,7 @@ So update the script accordingly by removing the function and references.
 from os import path
 from pathlib import Path
 
+
 # -- Variables
 src_path = Path("qtribu")
 i18n_path = src_path.joinpath("resources/i18n")

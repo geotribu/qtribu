@@ -18,6 +18,7 @@ import unittest
 from qtribu.__about__ import __version__
 from qtribu.toolbelt.preferences import PlgSettingsStructure
 
+
 # ############################################################################
 # ########## Classes #############
 # ################################

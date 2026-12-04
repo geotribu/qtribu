@@ -21,6 +21,7 @@ from qtribu.logic.news_feed.mdl_rss_item import RssItem
 from qtribu.toolbelt import PlgLogger, PlgOptionsManager
 from qtribu.toolbelt.commons import open_url_in_browser, open_url_in_webviewer
 
+
 # -- GLOBALS --
 MARKER_VALUE = "---"
 
@@ -168,7 +169,7 @@ class GeotribuContentsDialog(QDialog):
 
         # populate treewidget
         items = []
-        for i, year in enumerate(years):
+        for year in years:
             # create root item for year
             item = QTreeWidgetItem([str(year)])
             # create contents items
@@ -178,9 +179,9 @@ class GeotribuContentsDialog(QDialog):
             items.append(item)
         self.tree_contents.insertTopLevelItems(0, items)
         self.tree_contents.expandAll()
-        self.tableTunning()
+        self.table_tuning()
 
-    def tableTunning(self):
+    def table_tuning(self):
         """Prettify table aspect"""
         # fit to content
         self.tree_contents.resizeColumnToContents(0)

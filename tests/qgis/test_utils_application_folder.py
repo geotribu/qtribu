@@ -18,6 +18,7 @@ from pathlib import Path
 # project
 from qtribu.toolbelt.application_folder import _posixify, get_app_dir
 
+
 # ############################################################################
 # ########## Classes #############
 # ################################

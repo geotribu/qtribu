@@ -1,11 +1,13 @@
 {
   "recommendations": [
+    "charliermarsh.ruff",
     "davidanson.vscode-markdownlint",
     "eamodio.gitlens",
     "github.vscode-pull-request-github",
     "ms-python.python",
     "ms-ceintl.vscode-language-pack-fr",
     "njpwerner.autodocstring",
+    "tamasfe.even-better-toml",
     "zhoufeng.pyqt-integration"
   ]
 }

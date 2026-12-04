@@ -5,7 +5,7 @@
 # standard
 from dataclasses import asdict, dataclass, fields
 from pathlib import Path
-from typing import Any
+from typing import Any, Optional
 
 # PyQGIS
 from qgis.core import Qgis, QgsSettings
@@ -15,6 +15,7 @@ import qtribu.toolbelt.log_handler as log_hdlr
 from qtribu.__about__ import __title__, __version__
 from qtribu.toolbelt.application_folder import get_app_dir
 from qtribu.toolbelt.env_var_parser import EnvVarParser
+
 
 # -- Globals --
 PREFIX_ENV_VARIABLE = "QGIS_PLG_QTRIBU_"
@@ -145,7 +146,9 @@ class PlgOptionsManager:
         return options
 
     @staticmethod
-    def get_value_from_key(key: str, default=None, exp_type=None):
+    def get_value_from_key(
+        key: str, default: Any = None, exp_type: Optional[type] = None
+    ) -> Any:
         """Load and return plugin settings as a dictionary. \
         Useful to get user preferences across plugin logic.
 
@@ -178,7 +181,7 @@ class PlgOptionsManager:
         return out_value
 
     @classmethod
-    def set_value_from_key(cls, key: str, value):
+    def set_value_from_key(cls, key: str, value: Any) -> bool:
         """Set plugin QgsSettings value using the key.
 
         :param key: QSettings key
@@ -221,7 +224,7 @@ class PlgOptionsManager:
         return out_value
 
     @classmethod
-    def save_from_object(cls, plugin_settings_obj: PlgSettingsStructure):
+    def save_from_object(cls, plugin_settings_obj: PlgSettingsStructure) -> None:
         """Load and return plugin settings as a dictionary. \
         Useful to get user preferences across plugin logic.
 

@@ -5,6 +5,7 @@ from qgis.core import Qgis
 from qgis.PyQt.QtCore import QUrl
 from qgis.PyQt.QtGui import QDesktopServices
 
+
 try:
     from qtribu.logic.web_viewer import WebViewer
 

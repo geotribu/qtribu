@@ -14,6 +14,7 @@ from qgis.PyQt.QtGui import QIcon
 # plugin
 from qtribu.__about__ import DIR_PLUGIN_ROOT
 
+
 ICON_ARTICLE = QIcon(str(DIR_PLUGIN_ROOT.joinpath("resources/images/article.svg")))
 ICON_GEORDP = QIcon(str(DIR_PLUGIN_ROOT.joinpath("resources/images/geordp.svg")))
 LOCAL_CDN_PATH: Path = Path().home() / ".geotribu/cdn/"
@@ -42,7 +43,7 @@ class GeotribuImage:
     kind: str
     description: Optional[str] = None
 
-    def local_path(self, base_path: Path = Path().home() / ".geotribu/cdn/") -> Path:
+    def local_path(self, base_path: Optional[Path] = None) -> Path:
         """Get expected local path.
 
         :param base_path: base path to store images, defaults to Path().home()/".geotribu/cdn/"
@@ -51,6 +52,8 @@ class GeotribuImage:
         :return: local path to the image
         :rtype: Path
         """
+        if base_path is None:
+            base_path = Path.home() / ".geotribu/cdn/"
         url_parsed = urlparse(self.url)
         return Path(base_path / url_parsed.path[1:])
 

@@ -118,11 +118,6 @@ class ArticleForm(QDialog):
             invalid_fields.append(self.txt_description)
             error_message += self.tr("- Date has to be filled.\n")
 
-        # check license
-        # if not self.cbb_license.isChecked():
-        #     invalid_fields.append(self.chb_license)
-        #     error_message += self.tr("- License must be accepted.\n")
-
         # check author firstname
         if len(self.wdg_author.lne_firstname.text()) < 2:
             invalid_fields.append(self.wdg_author.lne_firstname)

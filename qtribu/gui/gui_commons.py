@@ -8,6 +8,7 @@ Common GUI utils.
 from qgis.PyQt.QtCore import QRegularExpression
 from qgis.PyQt.QtGui import QRegularExpressionValidator
 
+
 # -- VALIDATORS
 
 # alphanumeric
