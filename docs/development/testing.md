@@ -38,13 +38,13 @@ python -m unittest tests.unit.test_plg_metadata.TestPluginMetadata.test_version_
 Build the image:
 
 ```bash
-docker build --pull --rm -f "tests/tests_qgis.dockerfile" -t qgis_316:plugin_tester .
+docker build --pull --rm -f "tests/tests_qgis.dockerfile" -t qgis_344:plugin_tester .
 ```
 
 Run tests:
 
 ```bash
-docker run -v "$(pwd):/tmp/plugin" qgis_316:plugin_tester python3 -m pytest
+docker run -v "$(pwd):/tmp/plugin" qgis_344:plugin_tester python3 -m pytest
 ```
 
 Please note that will use the root rights on some folders.
