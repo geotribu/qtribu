@@ -152,6 +152,8 @@ max-complexity = 15
 # Ignore `E402` (import violations) in all `__init__.py` files
 "__init__.py" = ["E402"]
 "docs/conf.py" = ["A001", "ANN001", "ANN2", "S101", "T20"]
+"qtribu/__about__.py" = ["T20"]
+"scripts/**/*.py" = ["T20"]
 "tests/**/*.py" = ["ANN001", "ANN2", "S101", "T20"]
 
 [tool.ruff.lint.pep8-naming]
