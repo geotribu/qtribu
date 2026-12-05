@@ -109,8 +109,11 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          # Bandit config for the plugins.qgis.org security scan, shipped in the archive
+          cp .bandit ${{ env.PROJECT_FOLDER }}/.bandit
           qgis-plugin-ci package latest \
             --allow-uncommitted-changes \
+            --asset-path ${{ env.PROJECT_FOLDER }}/.bandit \
             --plugin-repo-url $(gh api "repos/$GITHUB_REPOSITORY/pages" --jq '.html_url')
 
       - uses: actions/upload-artifact@v7
@@ -174,9 +177,11 @@ jobs:
 
       - name: Deploy plugin
         run: >-
+          cp .bandit ${{ env.PROJECT_FOLDER }}/.bandit &&
           qgis-plugin-ci
           release ${GITHUB_REF/refs\/tags\//}
           --allow-uncommitted-changes
+          --asset-path ${{ env.PROJECT_FOLDER }}/.bandit
           --create-plugin-repo
           --github-token ${{ secrets.GITHUB_TOKEN }}
           --osgeo-username ${{ secrets.OSGEO_USER }}

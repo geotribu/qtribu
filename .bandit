@@ -1,0 +1,7 @@
+# Bandit configuration, read by the plugins.qgis.org security scanner.
+# https://plugins.qgis.org/docs/security-scanning
+# Copied into the plugin folder and added to the ZIP at packaging time (see packager.yml).
+[bandit]
+# Every skip is justified here; prefer an inline "# nosec Bxxx" on the exact line.
+# B101: asserts only in the __about__.py __main__ self-check
+skips = B101
