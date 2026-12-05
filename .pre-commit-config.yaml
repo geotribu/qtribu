@@ -42,18 +42,17 @@ repos:
 
   # QGIS-specific checks (flake8-qgis)
   - repo: https://github.com/pycqa/flake8
-    rev: 7.3.0
+    rev: 7.5.0
     hooks:
       - id: flake8
-        language: python
         files: ^qtribu/.*\.py$
         additional_dependencies:
-          - "flake8-qgis"
+          - flake8-qgis
         args:
-          [
-            "--config=setup.cfg",
-            "--select=E9,F63,F7,F82,QGS101,QGS102,QGS103,QGS104,QGS106",
-          ]
+          - --select=E9,F63,F7,F82,QGS1,QGS2,QGS3,QGS4
+          - --ignore=QGS201,QGS202
+          # iface injected by classFactory into the plugin class: allowed there only
+          - --per-file-ignores=qtribu/plugin_main.py:QGS105
 
 ci:
   autofix_prs: true
