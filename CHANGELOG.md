@@ -2,6 +2,25 @@
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/), and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## 1.4.7 - 2026-12-15
+
+* fix(init): rely on iface.mainWindow().isVisible() to trigger post_ui_init to handle plugin fresh install or reload by @Guts in <https://github.com/geotribu/qtribu/pull/352>
+* fix(rss): handle cases where the feed download fails or is canceled by @Guts in <https://github.com/geotribu/qtribu/pull/356>
+* fix(rss): adapt to upstream changes by @Guts in <https://github.com/geotribu/qtribu/pull/358>
+* fix(rss): make newsfeed never died by @Guts in <https://github.com/geotribu/qtribu/pull/359>
+* fix(rss): make newsfeed entry illustration consistent by @Guts in <https://github.com/geotribu/qtribu/pull/361>
+* fix(rss): reset history button was reset every plugin settings by @Guts in <https://github.com/geotribu/qtribu/pull/362>
+* improve(network): connect downloadError to a list by @Guts in <https://github.com/geotribu/qtribu/pull/353>
+* improve(ui): support dark and light themes, comply with design and accessibility rules and use standard invalid Qt mechanism by @Guts in <https://github.com/geotribu/qtribu/pull/357>
+* add(tooling): bandit config as used in plugins.qgis.org by @Guts in <https://github.com/geotribu/qtribu/pull/347>
+* chore(python): bump minimal Python version to 3.12 by @Guts in <https://github.com/geotribu/qtribu/pull/349>
+* update(tooling): all-in on ruff by @Guts in <https://github.com/geotribu/qtribu/pull/344>
+* upadte(tooling): refine flake8-qgis config by @Guts in <https://github.com/geotribu/qtribu/pull/345>
+* update(tooling): pyproject toml is the new config realm by @Guts in <https://github.com/geotribu/qtribu/pull/348>
+* update(packaging): bump min QGIS version to 3.44 by @Guts in <https://github.com/geotribu/qtribu/pull/350>
+* update(packaging): bump min QGIS version by @Guts in <https://github.com/geotribu/qtribu/pull/351>
+* update(packaging): restore QGIS 3.44 support by @Guts in <https://github.com/geotribu/qtribu/pull/363>
+
 ## 1.4.6 - 2026-06-05
 
 * update(ci): bump Python version to 3.10 for tests and 3.12 for packaging by @Guts in <https://github.com/geotribu/qtribu/pull/310>
