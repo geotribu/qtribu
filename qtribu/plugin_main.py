@@ -159,7 +159,7 @@ class GeotribuPlugin:
         self.iface.addPluginToWebMenu(__title__, self.action_help)
 
         # -- Help menu
-        self.iface.helpMenu().addSeparator()
+        self.help_menu_separator: QAction = self.iface.helpMenu().addSeparator()
         self.action_geotribu = QAction(
             QIcon(str(__icon_path__)),
             self.tr("Geotribu website"),
@@ -206,7 +206,12 @@ class GeotribuPlugin:
             action_read=self.action_show_latest_content,
             on_read_button=self.on_show_latest_content,
         )
-        self.iface.initializationCompleted.connect(self.post_ui_init)
+        # initializationCompleted is emitted once, at QGIS startup: when the plugin is
+        # enabled later (main window already visible), QGIS is ready, run it now
+        if self.iface.mainWindow().isVisible():
+            self.post_ui_init()
+        else:
+            self.iface.initializationCompleted.connect(self.post_ui_init)
 
     def unload(self):
         """Cleans up when plugin is disabled/uninstalled."""
@@ -221,10 +226,22 @@ class GeotribuPlugin:
 
         self.iface.helpMenu().removeAction(self.action_georezo)
         self.iface.helpMenu().removeAction(self.action_geotribu)
-        self.iface.pluginHelpMenu().removeAction(self.action_osgeofr)
+        self.iface.helpMenu().removeAction(self.action_osgeofr)
+        self.iface.helpMenu().removeAction(self.help_menu_separator)
 
-        # -- Clean up toolbar
+        # -- Clean up toolbar: deleting it removes it from the main window
+        self.qtribu_toolbar.deleteLater()
         del self.qtribu_toolbar
+
+        # -- Disconnect from QGIS signals
+        try:
+            self.iface.initializationCompleted.disconnect(self.post_ui_init)
+        except TypeError:  # not connected (late activation)
+            pass
+
+        # -- Remove translator
+        if getattr(self, "translator", None):
+            QCoreApplication.removeTranslator(self.translator)
 
         # -- Clean up preferences panel in QGIS settings
         self.iface.unregisterOptionsWidgetFactory(self.options_factory)
