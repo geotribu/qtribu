@@ -10,6 +10,7 @@ https://github.com/baudren/NoteOrganiser/blob/devel/noteorganiser/syntax.py
 from functools import partial
 from pathlib import Path
 from typing import Optional, Union
+from urllib.parse import quote, urlencode
 
 # PyQGIS
 from qgis.core import Qgis
@@ -25,6 +26,7 @@ from qtribu.constants import (
     SOURCE_REPOSITORY_URL,
     contribution_guides_base_url,
 )
+from qtribu.gui.gui_commons import set_widget_invalid
 from qtribu.gui.wdg_authoring import AuthoringWidget
 from qtribu.gui.wdg_editing_compliance import EditingPolicyWidget
 from qtribu.toolbelt import NetworkRequestsManager, PlgLogger, PlgOptionsManager
@@ -76,9 +78,9 @@ class ArticleForm(QDialog):
 
         # custom sub-widget
         self.wdg_editing_compliance.chb_license_rdp.setEnabled(False)
-        self.wdg_editing_compliance.chb_transparency.setText(
-            self.wdg_editing_compliance.chb_transparency.text()
-            + self.tr("\n If not, I give some details in the comment area.")
+        self.wdg_editing_compliance.lbl_license_rdp.setEnabled(False)
+        self.wdg_editing_compliance.append_transparency_details(
+            self.tr("\n If not, I give some details in the comment area.")
         )
 
         # set the minimum proposed date to 2 weeks from
@@ -99,6 +101,17 @@ class ArticleForm(QDialog):
         invalid_fields = []
         error_message = ""
 
+        # clear the flags of a previous check
+        for wdg in (
+            self.lne_title,
+            self.txt_description,
+            self.dte_proposed_date,
+            self.wdg_author.lne_firstname,
+            self.wdg_author.lne_lastname,
+            self.wdg_author.lne_email,
+        ):
+            set_widget_invalid(wdg, False)
+
         # check title
         if len(self.lne_title.text()) < 3:
             invalid_fields.append(self.lne_title)
@@ -115,7 +128,7 @@ class ArticleForm(QDialog):
 
         # check date
         if not len(self.dte_proposed_date.date().toString("dd/MM/yyyy")):
-            invalid_fields.append(self.txt_description)
+            invalid_fields.append(self.dte_proposed_date)
             error_message += self.tr("- Date has to be filled.\n")
 
         # check author firstname
@@ -155,7 +168,7 @@ class ArticleForm(QDialog):
                 + error_message,
             )
             for wdg in invalid_fields:
-                wdg.setStyleSheet("border: 1px solid red;")
+                set_widget_invalid(wdg, True)
             return False
 
         return True
@@ -171,23 +184,31 @@ class ArticleForm(QDialog):
         if not self.check_required_fields():
             return False
 
+        # values are percent-encoded: user text may hold '&', '#', '+'...
+        url_params: dict[str, str] = {
+            "in_author_name": f"{self.wdg_author.lne_firstname.text()} "
+            f"{self.wdg_author.lne_lastname.text()}",
+            "in_author_mail": self.wdg_author.lne_email.text(),
+            "in_author_linkedin": self.wdg_author.lne_linkedin_account.text(),
+            "in_author_mastodon": self.wdg_author.lne_mastodon_account.text(),
+            "in_author_bluesky": self.wdg_author.lne_bluesky_account.text(),
+            "in_author_license": "true",
+            "cb_author_content_relationship": str(
+                self.wdg_editing_compliance.chb_transparency.isChecked()
+            ),
+            "cb_author_aware_ai_guidelines": str(
+                self.wdg_editing_compliance.chb_genai_editing_policy.isChecked()
+            ),
+            "in_art_title": self.lne_title.text(),
+            "in_art_date": self.dte_proposed_date.date().toString("dd/MM/yyyy"),
+            "tx_art_content": self.txt_description.toPlainText(),
+            "tx_misc_comment": f"{self.txt_comment.toPlainText()} \n---\n\n"
+            + self.tr("Prefilled with ")
+            + f"{__title__} {__version__}",
+            "title": f"[Proposition] {self.lne_title.text()} - {__title__} {__version__}",
+        }
         completed_url: str = (
-            f"{self.issue_form_url}"
-            f"&in_author_name={self.wdg_author.lne_firstname.text()} "
-            f"{self.wdg_author.lne_lastname.text()}"
-            f"&in_author_mail={self.wdg_author.lne_email.text()}"
-            f"&in_author_linkedin={self.wdg_author.lne_linkedin_account.text()}"
-            f"&in_author_mastodon={self.wdg_author.lne_mastodon_account.text()}"
-            f"&in_author_bluesky={self.wdg_author.lne_bluesky_account.text()}"
-            f"&in_author_license=true"
-            f"&cb_author_content_relationship={self.wdg_editing_compliance.chb_transparency.isChecked()}"
-            f"&cb_author_aware_ai_guidelines={self.wdg_editing_compliance.chb_genai_editing_policy.isChecked()}"
-            f"&in_art_title={self.lne_title.text()}"
-            f"&in_art_date={self.dte_proposed_date.date().toString('dd/MM/yyyy')}"
-            f"&tx_art_content={self.txt_description.toPlainText()}"
-            f"&tx_misc_comment={self.txt_comment.toPlainText()} "
-            "\n---\n\n" + self.tr("Prefilled with ") + f"{__title__} {__version__}"
-            f"&title=[Proposition] {self.lne_title.text()} - {__title__} {__version__}"
+            f"{self.issue_form_url}&{urlencode(url_params, quote_via=quote)}"
         )
         self.log(
             message=f"Opening issue form: {completed_url}",

@@ -93,12 +93,6 @@
        </item>
        <item>
         <widget class="QGroupBox" name="grp_features">
-         <property name="minimumSize">
-          <size>
-           <width>550</width>
-           <height>0</height>
-          </size>
-         </property>
          <property name="title">
           <string>Feed</string>
          </property>
@@ -171,18 +165,6 @@
           </item>
           <item row="3" column="0">
            <widget class="QLabel" name="lbl_notification">
-            <property name="minimumSize">
-             <size>
-              <width>175</width>
-              <height>25</height>
-             </size>
-            </property>
-            <property name="maximumSize">
-             <size>
-              <width>250</width>
-              <height>30</height>
-             </size>
-            </property>
             <property name="text">
              <string>Notify for new content:</string>
             </property>
@@ -251,18 +233,6 @@
           </item>
           <item row="1" column="0">
            <widget class="QLabel" name="lbl_browser">
-            <property name="minimumSize">
-             <size>
-              <width>175</width>
-              <height>25</height>
-             </size>
-            </property>
-            <property name="maximumSize">
-             <size>
-              <width>250</width>
-              <height>30</height>
-             </size>
-            </property>
             <property name="toolTip">
              <string>Which web browser to use to display articles.</string>
             </property>

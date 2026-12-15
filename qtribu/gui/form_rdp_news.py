@@ -10,13 +10,13 @@ https://github.com/baudren/NoteOrganiser/blob/devel/noteorganiser/syntax.py
 from functools import partial
 from pathlib import Path
 from typing import Optional, Union
-from urllib.parse import urlparse
+from urllib.parse import quote, urlencode, urlparse
 
 # PyQGIS
 from qgis.core import Qgis, QgsApplication
 from qgis.PyQt import uic
 from qgis.PyQt.QtCore import Qt
-from qgis.PyQt.QtGui import QIcon
+from qgis.PyQt.QtGui import QIcon, QPalette
 from qgis.PyQt.QtWidgets import QDialog, QDialogButtonBox, QWidget
 
 # plugin
@@ -31,6 +31,7 @@ from qtribu.constants import (
     GeotribuImage,
     contribution_guides_base_url,
 )
+from qtribu.gui.gui_commons import set_widget_invalid
 from qtribu.gui.wdg_authoring import AuthoringWidget
 from qtribu.gui.wdg_editing_compliance import EditingPolicyWidget
 from qtribu.toolbelt import NetworkRequestsManager, PlgLogger, PlgOptionsManager
@@ -88,7 +89,8 @@ class RdpNewsForm(QDialog):
             QIcon(QgsApplication.iconPath("mActionShowAllLayersGray.svg"))
         )
         self.btn_preview.clicked.connect(self.generate_preview)
-        self.txt_preview.setStyleSheet("background-color: #DCDCDC;")
+        # read-only look from the QGIS theme (window colour instead of input base)
+        self.txt_preview.viewport().setBackgroundRole(QPalette.ColorRole.Window)
 
         self.txt_body.textChanged.connect(self.auto_preview)
 
@@ -110,9 +112,8 @@ class RdpNewsForm(QDialog):
         # custom sub-widget
         self.wdg_editing_compliance.lbl_license_article.setEnabled(False)
         self.wdg_editing_compliance.cbb_license_article.setEnabled(False)
-        self.wdg_editing_compliance.chb_transparency.setText(
-            self.wdg_editing_compliance.chb_transparency.text()
-            + self.tr("\n If not, I give some details in the comment area.")
+        self.wdg_editing_compliance.append_transparency_details(
+            self.tr("\n If not, I give some details in the comment area.")
         )
 
     @property
@@ -208,6 +209,18 @@ class RdpNewsForm(QDialog):
         invalid_fields: list[QWidget] = []
         error_message = ""
 
+        # clear the flags of a previous check
+        for wdg in (
+            self.cbb_category,
+            self.lne_title,
+            self.txt_body,
+            self.wdg_editing_compliance.lbl_license_rdp,
+            self.wdg_author.lne_firstname,
+            self.wdg_author.lne_lastname,
+            self.wdg_author.lne_email,
+        ):
+            set_widget_invalid(wdg, False)
+
         # check category
         if not self.cbb_category.currentData():
             invalid_fields.append(self.cbb_category)
@@ -229,7 +242,7 @@ class RdpNewsForm(QDialog):
 
         # check license
         if not self.wdg_editing_compliance.chb_license_rdp.isChecked():
-            invalid_fields.append(self.wdg_editing_compliance.chb_license_rdp)
+            invalid_fields.append(self.wdg_editing_compliance.lbl_license_rdp)
             error_message += self.tr("- License must be accepted.\n")
 
         # check author firstname
@@ -269,7 +282,7 @@ class RdpNewsForm(QDialog):
                 + error_message,
             )
             for wdg in invalid_fields:
-                wdg.setStyleSheet("border: 1px solid red;")
+                set_widget_invalid(wdg, True)
             return False
 
         return True
@@ -285,23 +298,29 @@ class RdpNewsForm(QDialog):
         if not self.check_required_fields():
             return False
 
+        # values are percent-encoded: user text may hold '&', '#', '+'...
+        url_params: dict[str, str] = {
+            "in_author_name": f"{self.wdg_author.lne_firstname.text()} "
+            f"{self.wdg_author.lne_lastname.text()}",
+            "in_author_mail": self.wdg_author.lne_email.text(),
+            "in_author_linkedin": self.wdg_author.lne_linkedin_account.text(),
+            "in_author_mastodon": self.wdg_author.lne_mastodon_account.text(),
+            "in_author_bluesky": self.wdg_author.lne_bluesky_account.text(),
+            "in_author_license": "true",
+            "cb_author_content_relationship": str(
+                self.wdg_editing_compliance.chb_transparency.isChecked()
+            ),
+            "dr_news_category": self.cbb_category.currentText(),
+            "in_news_title": self.lne_title.text(),
+            "in_news_icon": self.cbb_icon.currentText(),
+            "tx_news_content": self.txt_body.toPlainText(),
+            "tx_misc_comment": f"{self.txt_comment.toPlainText()} \n---\n\n"
+            + self.tr("Prefilled with ")
+            + f"{__title__} {__version__}",
+            "title": f"[GeoRDP] {self.lne_title.text()} - {__title__} {__version__}",
+        }
         completed_url: str = (
-            f"{self.issue_form_url}"
-            f"&in_author_name={self.wdg_author.lne_firstname.text()} "
-            f"{self.wdg_author.lne_lastname.text()}"
-            f"&in_author_mail={self.wdg_author.lne_email.text()}"
-            f"&in_author_linkedin={self.wdg_author.lne_linkedin_account.text()}"
-            f"&in_author_mastodon={self.wdg_author.lne_mastodon_account.text()}"
-            f"&in_author_bluesky={self.wdg_author.lne_bluesky_account.text()}"
-            f"&in_author_license=true"
-            f"&cb_author_content_relationship={self.wdg_editing_compliance.chb_transparency.isChecked()}"
-            f"&dr_news_category={self.cbb_category.currentText()}"
-            f"&in_news_title={self.lne_title.text()}"
-            f"&in_news_icon={self.cbb_icon.currentText()}"
-            f"&tx_news_content={self.txt_body.toPlainText()}"
-            f"&tx_misc_comment={self.txt_comment.toPlainText()} "
-            "\n---\n\n" + self.tr("Prefilled with ") + f"{__title__} {__version__}"
-            f"&title=[GeoRDP] {self.lne_title.text()} - {__title__} {__version__}"
+            f"{self.issue_form_url}&{urlencode(url_params, quote_via=quote)}"
         )
         self.log(
             message=f"Opening issue form: {completed_url}",
