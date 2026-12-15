@@ -132,10 +132,11 @@ class RssMiniReader:
             local_file_path=self.local_feed_filepath,
             expiration_rotating_hours=self.plg_settings.rss_poll_frequency_hours,
         ):
-            self.ntwk_manager.download_file_to(
+            if not self.ntwk_manager.download_file_to(
                 remote_url=self.plg_settings.rss_source,
                 local_path=self.local_feed_filepath,
-            )
+            ):
+                return False
             self.log(
                 message=f"The remote RSS feed ({self.plg_settings.rss_source}) has been "
                 f"downloaded to {self.local_feed_filepath}",
