@@ -59,6 +59,7 @@ class PlgSettingsStructure:
     # RSS feed
     json_feed_source: str = "https://geotribu.fr/feed_json_created.json"
     latest_content_guid: str = ""
+    latest_news_feed_guid: str = ""
     rss_source: str = "https://geotribu.fr/feed_rss_created.xml"
     rss_poll_frequency_hours: int = 24
 

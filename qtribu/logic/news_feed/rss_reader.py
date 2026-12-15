@@ -14,13 +14,13 @@ from typing import TYPE_CHECKING, Callable, Optional
 
 # QGIS
 from qgis.core import Qgis, QgsSettings
-from qgis.PyQt.QtCore import QCoreApplication
+from qgis.PyQt.QtCore import QCoreApplication, QDateTime
 from qgis.PyQt.QtGui import QIcon
 from qgis.PyQt.QtWidgets import QAction
 
 # project
 from qtribu.__about__ import DIR_PLUGIN_ROOT, __title__, __version__
-from qtribu.constants import RSS_XML_NAMESPACES
+from qtribu.constants import NEWS_FEED_EXPIRATION_DAYS, RSS_XML_NAMESPACES
 from qtribu.logic.news_feed.mdl_rss_item import RssItem
 from qtribu.toolbelt import PlgLogger, PlgOptionsManager
 from qtribu.toolbelt.file_stats import is_file_older_than
@@ -257,9 +257,10 @@ class RssMiniReader:
 
     def add_latest_item_to_news_feed(self) -> bool:
         """Check if the news feed integration is enabled. If so, insert the latest RSS
-        item at the top of the news feed.
+        item at the top of the news feed, unless the user has already dismissed it.
 
-        :return: True if it worked. False if disabled or something wen wrong.
+        :return: True if it worked. False if disabled, dismissed by the user or
+            something went wrong.
         :rtype: bool
         """
 
@@ -284,6 +285,21 @@ class RssMiniReader:
         # get latest QGIS item id
         latest_geotribu_article = self.latest_item
         item_id = 999
+
+        # remove it after user dismissed it
+        if (
+            latest_geotribu_article.guid == plg_settings.latest_news_feed_guid
+            and not qsettings.contains(
+                f"news-feed/items/httpsfeedqgisorg/entries/items/{item_id}/title",
+                section=QgsSettings.Section.App,
+            )
+        ):
+            self.log(
+                message="Latest Geotribu content has been dismissed from the QGIS news "
+                f"feed by the user: {latest_geotribu_article.title}",
+                log_level=Qgis.MessageLevel.NoLevel,
+            )
+            return False
 
         # authors and categories are optional in the feed
         content = f"<p>{latest_geotribu_article.abstract}</p>"
@@ -326,7 +342,25 @@ class RssMiniReader:
             section=QgsSettings.Section.App,
         )
 
+        # manage expiration data for feed entries
+        expiry_key = f"news-feed/items/httpsfeedqgisorg/entries/items/{item_id}/expiry"
+        if latest_geotribu_article.date_pub:
+            qsettings.setValue(
+                key=expiry_key,
+                value=QDateTime(*latest_geotribu_article.date_pub[:6]).addDays(
+                    NEWS_FEED_EXPIRATION_DAYS
+                ),
+                section=QgsSettings.Section.App,
+            )
+        else:
+            qsettings.remove(expiry_key, section=QgsSettings.Section.App)
+
         qsettings.sync()
+
+        # remember it, to detect later if the user has dismissed it
+        PlgOptionsManager.set_value_from_key(
+            key="latest_news_feed_guid", value=latest_geotribu_article.guid
+        )
 
         self.log(
             message=f"Latest Geotribu content inserted in QGIS news feed: "
