@@ -10,17 +10,22 @@
 # Standard library
 import xml.etree.ElementTree as ET  # nosec B405
 from email.utils import parsedate
+from pathlib import Path
 from typing import TYPE_CHECKING, Callable, Optional
 
 # QGIS
-from qgis.core import Qgis, QgsSettings
+from qgis.core import Qgis, QgsApplication, QgsSettings
 from qgis.PyQt.QtCore import QCoreApplication, QDateTime
 from qgis.PyQt.QtGui import QIcon
 from qgis.PyQt.QtWidgets import QAction
 
 # project
 from qtribu.__about__ import DIR_PLUGIN_ROOT, __title__, __version__
-from qtribu.constants import NEWS_FEED_EXPIRATION_DAYS, RSS_XML_NAMESPACES
+from qtribu.constants import (
+    NEWS_FEED_EXPIRATION_DAYS,
+    QGIS_PROFILE_NEWS_FEED_IMAGES_FOLDER,
+    RSS_XML_NAMESPACES,
+)
 from qtribu.logic.news_feed.mdl_rss_item import RssItem
 from qtribu.toolbelt import PlgLogger, PlgOptionsManager
 from qtribu.toolbelt.file_stats import is_file_older_than
@@ -28,8 +33,6 @@ from qtribu.toolbelt.network_manager import NetworkRequestsManager
 
 
 if TYPE_CHECKING:
-    from pathlib import Path
-
     from qtribu.toolbelt.preferences import PlgSettingsStructure
 
 
@@ -301,6 +304,17 @@ class RssMiniReader:
             )
             return False
 
+        # remove news feed image it when the item or its image changes
+        if (
+            latest_geotribu_article.guid != plg_settings.latest_news_feed_guid
+            or latest_geotribu_article.image_url
+            != qsettings.value(
+                f"news-feed/items/httpsfeedqgisorg/entries/items/{item_id}/image-url",
+                section=QgsSettings.Section.App,
+            )
+        ):
+            self._remove_news_feed_cached_image(item_id)
+
         # authors and categories are optional in the feed
         content = f"<p>{latest_geotribu_article.abstract}</p>"
         if latest_geotribu_article.authors:
@@ -369,6 +383,26 @@ class RssMiniReader:
         )
 
         return True
+
+    def _remove_news_feed_cached_image(self, item_id: int) -> None:
+        """Remove the illustration of a news feed item from the QGIS cache.
+
+        :param item_id: item identifier in the QGIS news feed
+        :type item_id: int
+        """
+        image_path = Path(
+            QgsApplication.qgisSettingsDirPath(),
+            QGIS_PROFILE_NEWS_FEED_IMAGES_FOLDER,
+            f"{item_id}.png",
+        )
+        try:
+            image_path.unlink(missing_ok=True)
+        except OSError as err:
+            # an outdated illustration must not prevent from inserting the item
+            self.log(
+                message=f"Unable to remove the cached image {image_path}. Trace: {err}",
+                log_level=Qgis.MessageLevel.Warning,
+            )
 
     def tr(self, message: str) -> str:
         """Get the translation for a string using Qt translation API.

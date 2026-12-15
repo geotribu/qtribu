@@ -26,9 +26,12 @@ SOURCE_REPOSITORY_URL: str = "https://github.com/geotribu/website/"
 ARTICLE_ISSUE_FORM_NAME: str = "ARTICLE.yml"
 RDP_ISSUE_FORM_NAME: str = "RDP_NEWS.yml"
 
-# XML namespaces used in the RSS feed
+#: XML namespaces used in the RSS feed
 RSS_XML_NAMESPACES: dict[str, str] = {"dc": "http://purl.org/dc/elements/1.1/"}
+#: expiration delay of a feed entry
 NEWS_FEED_EXPIRATION_DAYS: int = 30
+#: profile relative subfolder where the news feed illustrations are cached
+QGIS_PROFILE_NEWS_FEED_IMAGES_FOLDER: str = "previewImages"
 
 
 # Classes
