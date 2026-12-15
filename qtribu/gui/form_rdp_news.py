@@ -31,6 +31,7 @@ from qtribu.constants import (
     GeotribuImage,
     contribution_guides_base_url,
 )
+from qtribu.gui.gui_commons import set_widget_invalid
 from qtribu.gui.wdg_authoring import AuthoringWidget
 from qtribu.gui.wdg_editing_compliance import EditingPolicyWidget
 from qtribu.toolbelt import NetworkRequestsManager, PlgLogger, PlgOptionsManager
@@ -208,6 +209,18 @@ class RdpNewsForm(QDialog):
         invalid_fields: list[QWidget] = []
         error_message = ""
 
+        # clear the flags of a previous check
+        for wdg in (
+            self.cbb_category,
+            self.lne_title,
+            self.txt_body,
+            self.wdg_editing_compliance.lbl_license_rdp,
+            self.wdg_author.lne_firstname,
+            self.wdg_author.lne_lastname,
+            self.wdg_author.lne_email,
+        ):
+            set_widget_invalid(wdg, False)
+
         # check category
         if not self.cbb_category.currentData():
             invalid_fields.append(self.cbb_category)
@@ -269,7 +282,7 @@ class RdpNewsForm(QDialog):
                 + error_message,
             )
             for wdg in invalid_fields:
-                wdg.setStyleSheet("border: 1px solid red;")
+                set_widget_invalid(wdg, True)
             return False
 
         return True

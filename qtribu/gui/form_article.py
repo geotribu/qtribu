@@ -25,6 +25,7 @@ from qtribu.constants import (
     SOURCE_REPOSITORY_URL,
     contribution_guides_base_url,
 )
+from qtribu.gui.gui_commons import set_widget_invalid
 from qtribu.gui.wdg_authoring import AuthoringWidget
 from qtribu.gui.wdg_editing_compliance import EditingPolicyWidget
 from qtribu.toolbelt import NetworkRequestsManager, PlgLogger, PlgOptionsManager
@@ -98,6 +99,17 @@ class ArticleForm(QDialog):
     def check_required_fields(self) -> bool:
         invalid_fields = []
         error_message = ""
+
+        # clear the flags of a previous check
+        for wdg in (
+            self.lne_title,
+            self.txt_description,
+            self.dte_proposed_date,
+            self.wdg_author.lne_firstname,
+            self.wdg_author.lne_lastname,
+            self.wdg_author.lne_email,
+        ):
+            set_widget_invalid(wdg, False)
 
         # check title
         if len(self.lne_title.text()) < 3:
