@@ -20,6 +20,7 @@ from qgis.PyQt.QtWidgets import QAction
 
 # project
 from qtribu.__about__ import DIR_PLUGIN_ROOT, __title__, __version__
+from qtribu.constants import RSS_XML_NAMESPACES
 from qtribu.logic.news_feed.mdl_rss_item import RssItem
 from qtribu.toolbelt import PlgLogger, PlgOptionsManager
 from qtribu.toolbelt.file_stats import is_file_older_than
@@ -178,7 +179,13 @@ class RssMiniReader:
                 # feed item object
                 feed_item_obj = RssItem(
                     abstract=item.find("description").text,
-                    authors=[author.text for author in item.findall("author")] or None,
+                    authors=[
+                        author.text
+                        for author in item.findall("author")
+                        or item.findall("dc:creator", namespaces=RSS_XML_NAMESPACES)
+                        if author.text
+                    ]
+                    or None,
                     categories=[category.text for category in item.findall("category")]
                     or None,
                     date_pub=parsedate(item.find("pubDate").text),
