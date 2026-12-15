@@ -285,6 +285,21 @@ class RssMiniReader:
         latest_geotribu_article = self.latest_item
         item_id = 999
 
+        # authors and categories are optional in the feed
+        content = f"<p>{latest_geotribu_article.abstract}</p>"
+        if latest_geotribu_article.authors:
+            content += (
+                "<p>"
+                + self.tr("Author(s): ")
+                + f"{', '.join(latest_geotribu_article.authors)}</p>"
+            )
+        if latest_geotribu_article.categories:
+            content += (
+                "<p><small>"
+                + self.tr("Keywords: ")
+                + f"{', '.join(latest_geotribu_article.categories)}</small></p>"
+            )
+
         qsettings.setValue(
             key=f"news-feed/items/httpsfeedqgisorg/entries/items/{item_id}/title",
             value=f"[Geotribu] {latest_geotribu_article.title}",
@@ -292,11 +307,7 @@ class RssMiniReader:
         )
         qsettings.setValue(
             key=f"news-feed/items/httpsfeedqgisorg/entries/items/{item_id}/content",
-            value=f"<p>{latest_geotribu_article.abstract}</p><p>"
-            + self.tr("Author(s): ")
-            + f"{', '.join(latest_geotribu_article.authors)}</p><p><small>"
-            + self.tr("Keywords: ")
-            + f"{', '.join(latest_geotribu_article.categories)}</small></p>",
+            value=content,
             section=QgsSettings.Section.App,
         )
         qsettings.setValue(
