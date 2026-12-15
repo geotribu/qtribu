@@ -28,6 +28,7 @@ RDP_ISSUE_FORM_NAME: str = "RDP_NEWS.yml"
 
 # XML namespaces used in the RSS feed
 RSS_XML_NAMESPACES: dict[str, str] = {"dc": "http://purl.org/dc/elements/1.1/"}
+NEWS_FEED_EXPIRATION_DAYS: int = 30
 
 
 # Classes

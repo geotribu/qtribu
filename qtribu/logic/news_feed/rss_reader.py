@@ -14,13 +14,13 @@ from typing import TYPE_CHECKING, Callable, Optional
 
 # QGIS
 from qgis.core import Qgis, QgsSettings
-from qgis.PyQt.QtCore import QCoreApplication
+from qgis.PyQt.QtCore import QCoreApplication, QDateTime
 from qgis.PyQt.QtGui import QIcon
 from qgis.PyQt.QtWidgets import QAction
 
 # project
 from qtribu.__about__ import DIR_PLUGIN_ROOT, __title__, __version__
-from qtribu.constants import RSS_XML_NAMESPACES
+from qtribu.constants import NEWS_FEED_EXPIRATION_DAYS, RSS_XML_NAMESPACES
 from qtribu.logic.news_feed.mdl_rss_item import RssItem
 from qtribu.toolbelt import PlgLogger, PlgOptionsManager
 from qtribu.toolbelt.file_stats import is_file_older_than
@@ -341,6 +341,19 @@ class RssMiniReader:
             value=True,
             section=QgsSettings.Section.App,
         )
+
+        # manage expiration data for feed entries
+        expiry_key = f"news-feed/items/httpsfeedqgisorg/entries/items/{item_id}/expiry"
+        if latest_geotribu_article.date_pub:
+            qsettings.setValue(
+                key=expiry_key,
+                value=QDateTime(*latest_geotribu_article.date_pub[:6]).addDays(
+                    NEWS_FEED_EXPIRATION_DAYS
+                ),
+                section=QgsSettings.Section.App,
+            )
+        else:
+            qsettings.remove(expiry_key, section=QgsSettings.Section.App)
 
         qsettings.sync()
 
