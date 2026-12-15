@@ -78,9 +78,9 @@ class ArticleForm(QDialog):
 
         # custom sub-widget
         self.wdg_editing_compliance.chb_license_rdp.setEnabled(False)
-        self.wdg_editing_compliance.chb_transparency.setText(
-            self.wdg_editing_compliance.chb_transparency.text()
-            + self.tr("\n If not, I give some details in the comment area.")
+        self.wdg_editing_compliance.lbl_license_rdp.setEnabled(False)
+        self.wdg_editing_compliance.append_transparency_details(
+            self.tr("\n If not, I give some details in the comment area.")
         )
 
         # set the minimum proposed date to 2 weeks from
@@ -128,7 +128,7 @@ class ArticleForm(QDialog):
 
         # check date
         if not len(self.dte_proposed_date.date().toString("dd/MM/yyyy")):
-            invalid_fields.append(self.txt_description)
+            invalid_fields.append(self.dte_proposed_date)
             error_message += self.tr("- Date has to be filled.\n")
 
         # check author firstname
@@ -168,7 +168,7 @@ class ArticleForm(QDialog):
                 + error_message,
             )
             for wdg in invalid_fields:
-                wdg.setStyleSheet("border: 1px solid red;")
+                set_widget_invalid(wdg, True)
             return False
 
         return True

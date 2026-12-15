@@ -16,7 +16,7 @@ from urllib.parse import quote, urlencode, urlparse
 from qgis.core import Qgis, QgsApplication
 from qgis.PyQt import uic
 from qgis.PyQt.QtCore import Qt
-from qgis.PyQt.QtGui import QIcon
+from qgis.PyQt.QtGui import QIcon, QPalette
 from qgis.PyQt.QtWidgets import QDialog, QDialogButtonBox, QWidget
 
 # plugin
@@ -89,7 +89,8 @@ class RdpNewsForm(QDialog):
             QIcon(QgsApplication.iconPath("mActionShowAllLayersGray.svg"))
         )
         self.btn_preview.clicked.connect(self.generate_preview)
-        self.txt_preview.setStyleSheet("background-color: #DCDCDC;")
+        # read-only look from the QGIS theme (window colour instead of input base)
+        self.txt_preview.viewport().setBackgroundRole(QPalette.ColorRole.Window)
 
         self.txt_body.textChanged.connect(self.auto_preview)
 
@@ -111,9 +112,8 @@ class RdpNewsForm(QDialog):
         # custom sub-widget
         self.wdg_editing_compliance.lbl_license_article.setEnabled(False)
         self.wdg_editing_compliance.cbb_license_article.setEnabled(False)
-        self.wdg_editing_compliance.chb_transparency.setText(
-            self.wdg_editing_compliance.chb_transparency.text()
-            + self.tr("\n If not, I give some details in the comment area.")
+        self.wdg_editing_compliance.append_transparency_details(
+            self.tr("\n If not, I give some details in the comment area.")
         )
 
     @property
@@ -242,7 +242,7 @@ class RdpNewsForm(QDialog):
 
         # check license
         if not self.wdg_editing_compliance.chb_license_rdp.isChecked():
-            invalid_fields.append(self.wdg_editing_compliance.chb_license_rdp)
+            invalid_fields.append(self.wdg_editing_compliance.lbl_license_rdp)
             error_message += self.tr("- License must be accepted.\n")
 
         # check author firstname

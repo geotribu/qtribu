@@ -6,7 +6,8 @@ from typing import TYPE_CHECKING, Optional
 # PyQGIS
 from qgis.core import QgsApplication
 from qgis.PyQt import uic
-from qgis.PyQt.QtWidgets import QWidget
+from qgis.PyQt.QtCore import QEvent, QObject
+from qgis.PyQt.QtWidgets import QCheckBox, QLabel, QWidget
 
 # plugin
 from qtribu.constants import contribution_guides_base_url
@@ -35,8 +36,18 @@ class EditingPolicyWidget(QWidget):
 
     def initGui(self) -> None:
         """Initialize GUI elements."""
+        # checkboxes have no text (it can't wrap): their wrapping label is clickable
+        # and gives them their accessible name
+        self._label_checkboxes: dict[QLabel, QCheckBox] = {
+            self.lbl_transparency: self.chb_transparency,
+            self.lbl_genai_editing_policy: self.chb_genai_editing_policy,
+            self.lbl_license_rdp: self.chb_license_rdp,
+        }
+        for lbl, chb in self._label_checkboxes.items():
+            chb.setAccessibleName(lbl.text())
+            lbl.installEventFilter(self)
+
         # articles: license combo box
-        self.lbl_license_article.setBuddy(self.cbb_license_article)
         self.cbb_license_article.addItems(
             [
                 "Creative Commons International BY-NC-SA 4.0",
@@ -69,6 +80,37 @@ class EditingPolicyWidget(QWidget):
 
         # fill fields from saved settings
         self.load_settings()
+
+    def eventFilter(self, watched: QObject, event: QEvent) -> bool:  # noqa: N802 (Qt override)
+        """Toggle a checkbox when its label is clicked, as a checkbox text would.
+
+        :param watched: object the event is sent to
+        :type watched: QObject
+        :param event: event
+        :type event: QEvent
+
+        :return: True if the event is handled here
+        :rtype: bool
+        """
+        if (
+            event.type() == QEvent.Type.MouseButtonRelease
+            and watched in self._label_checkboxes
+        ):
+            chb = self._label_checkboxes[watched]
+            if chb.isEnabled():
+                chb.toggle()
+                chb.setFocus()
+            return True
+        return super().eventFilter(watched, event)
+
+    def append_transparency_details(self, details: str) -> None:
+        """Append a sentence to the transparency statement.
+
+        :param details: text to append, already translated
+        :type details: str
+        """
+        self.lbl_transparency.setText(self.lbl_transparency.text() + details)
+        self.chb_transparency.setAccessibleName(self.lbl_transparency.text())
 
     def load_settings(self) -> None:
         """Load options from QgsSettings into UI form."""
