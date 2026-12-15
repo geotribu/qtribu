@@ -26,6 +26,9 @@ SOURCE_REPOSITORY_URL: str = "https://github.com/geotribu/website/"
 ARTICLE_ISSUE_FORM_NAME: str = "ARTICLE.yml"
 RDP_ISSUE_FORM_NAME: str = "RDP_NEWS.yml"
 
+# XML namespaces used in the RSS feed
+RSS_XML_NAMESPACES: dict[str, str] = {"dc": "http://purl.org/dc/elements/1.1/"}
+
 
 # Classes
 @dataclass
