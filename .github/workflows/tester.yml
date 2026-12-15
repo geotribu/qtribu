@@ -84,6 +84,10 @@ jobs:
         - ${{ github.workspace }}:/home/root/
 
     steps:
+      # git is not shipped in the QGIS image it's required by checkout and Codecov actions.
+      - name: Install git
+        run: apt update && apt install -y git
+
       - name: Get source code
         uses: actions/checkout@v7
 
