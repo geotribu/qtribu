@@ -125,13 +125,10 @@ class ConfigOptionsPage(QgsOptionsPageWidget):
         self.lbl_version_saved_value.setText(settings.version)
 
     def reset_read_history(self):
-        """Set latest_content_guid to None."""
-        new_settings = PlgSettingsStructure(
-            latest_content_guid="",
-        )
-
-        # dump new settings into QgsSettings
-        self.plg_settings.save_from_object(new_settings)
+        """Forget the latest content read and the latest one inserted into the QGIS \
+        news feed. Other settings are left untouched."""
+        for key in ("latest_content_guid", "latest_news_feed_guid"):
+            self.plg_settings.set_value_from_key(key=key, value="")
 
         # inform end user
         self.log(
