@@ -10,6 +10,7 @@ Perform network request.
 
 # Standard library
 import logging
+from functools import partial
 from pathlib import Path
 from typing import Optional, Union
 from urllib.parse import urlparse, urlunparse
@@ -159,15 +160,17 @@ class NetworkRequestsManager:
             logger.error(err_msg)
             self.log(message=err_msg, log_level=Qgis.MessageLevel.Critical, push=True)
 
-    def download_file_to(self, remote_url: str, local_path: Union[Path, str]) -> str:
+    def download_file_to(
+        self, remote_url: str, local_path: Union[Path, str]
+    ) -> Optional[str]:
         """Download a file from a remote web server accessible through HTTP.
 
         :param remote_url: remote URL
         :type remote_url: str
         :param local_path: path to the local file
         :type local_path: str
-        :return: output path
-        :rtype: str
+        :return: output path, None if the download failed or was canceled
+        :rtype: Optional[str]
         """
         # check if destination path is a str and if parent folder exists
         if isinstance(local_path, Path):
@@ -185,9 +188,23 @@ class NetworkRequestsManager:
         file_downloader = QgsFileDownloader(
             url=QUrl(remote_url), outputFileName=local_path, delayStart=True
         )
+        download_errors: list[str] = []
+        file_downloader.downloadError.connect(download_errors.extend)
+        file_downloader.downloadCanceled.connect(
+            partial(download_errors.append, self.tr("Download canceled."))
+        )
         file_downloader.downloadExited.connect(loop.quit)
         file_downloader.startDownload()
         loop.exec()
+
+        if download_errors:
+            self.log(
+                message=self.tr("Download of {} to {} failed: {}").format(
+                    remote_url, local_path, " ".join(download_errors)
+                ),
+                log_level=Qgis.MessageLevel.Critical,
+            )
+            return None
 
         self.log(
             message=f"Download of {remote_url} to {local_path} succeedeed",
