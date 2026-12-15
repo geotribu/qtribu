@@ -19,7 +19,7 @@ tracker=https://github.com/geotribu/qtribu/issues/
 # QGIS context
 deprecated=False
 experimental=False
-qgisMinimumVersion=4.4.0
+qgisMinimumVersion=3.44.4
 qgisMaximumVersion=4.99.99
 
 # versionnement
