@@ -2,6 +2,10 @@
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/), and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## 1.4.8 - 2026-12-16
+
+* update(ci): use token to publish the plugin to official repository  by @Guts in <https://github.com/geotribu/qtribu/pull/364>
+
 ## 1.4.7 - 2026-12-15
 
 * fix(init): rely on iface.mainWindow().isVisible() to trigger post_ui_init to handle plugin fresh install or reload by @Guts in <https://github.com/geotribu/qtribu/pull/352>
