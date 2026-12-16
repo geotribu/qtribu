@@ -176,6 +176,9 @@ jobs:
           generate_release_notes: true
 
       - name: Deploy plugin
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          QGIS_REPOSITORY_PLUGIN_TOKEN: ${{ secrets.QGIS_REPOSITORY_PLUGIN_TOKEN }}
         run: >-
           cp .bandit ${{ env.PROJECT_FOLDER }}/.bandit &&
           qgis-plugin-ci
@@ -183,6 +186,5 @@ jobs:
           --allow-uncommitted-changes
           --asset-path ${{ env.PROJECT_FOLDER }}/.bandit
           --create-plugin-repo
-          --github-token ${{ secrets.GITHUB_TOKEN }}
-          --osgeo-username ${{ secrets.OSGEO_USER }}
-          --osgeo-password ${{ secrets.OSGEO_PASSWORD }}
+          --github-token "$GITHUB_TOKEN"
+          --qgis-token "$QGIS_REPOSITORY_PLUGIN_TOKEN"
